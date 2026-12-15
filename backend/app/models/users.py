@@ -1,0 +1,19 @@
+import uuid
+
+from sqlalchemy import UUID, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from backend.app.models.base import Base
+from backend.app.models.tickets import TicketsORM
+
+
+class UsersORM(Base):
+    __tablename__ = "users"
+
+    user_uuid: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    email: Mapped[str] = mapped_column(String(255), unique=True, nullable=False)
+    password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    role: Mapped[str] = mapped_column(String(30), nullable=False)
+    
+    assigned_tickets: Mapped[list["TicketsORM"]] = relationship(back_populates="performer", foreign_keys="TicketsORM.performer_uuid")
+    created_tickets: Mapped[list["TicketsORM"]] = relationship(back_populates="author", foreign_keys="TicketsORM.author_uuid")
