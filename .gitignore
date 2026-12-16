@@ -1,2 +1,9 @@
-backend/.venv/
 .env
+.env.*
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+alembic/__pycache__/

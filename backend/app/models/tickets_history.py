@@ -21,8 +21,8 @@ class TicketsHistoryORM(Base):
     new_value: Mapped[str | None] = mapped_column(String(1000), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(UTC))
 
-    tickets_uuid: Mapped[uuid.UUID] = mapped_column(ForeignKey("tickets.ticket_uuid"), nullable=False)
-    changed_by_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.user_uuid"), nullable=False)
+    ticket_uuid: Mapped[uuid.UUID] = mapped_column(ForeignKey("tickets.ticket_uuid"), nullable=False, index=True)
+    changed_by_uuid: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.user_uuid"), nullable=False, index=True)
 
     ticket: Mapped["TicketsORM"] = relationship(back_populates="history")
     changed_by: Mapped["UsersORM"] = relationship(back_populates="ticket_history")

@@ -18,4 +18,4 @@ class AuditLogs(Base):
     details: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=lambda: datetime.now(UTC))
 
-    user_uuid: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.user_uuid"), nullable=True, index=True)
+    user_uuid: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.user_uuid", ondelete="SET NULL"), nullable=True, index=True)
