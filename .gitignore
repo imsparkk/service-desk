@@ -7,3 +7,5 @@ __pycache__/
 venv/
 
 alembic/__pycache__/
+
+.DS_Store
