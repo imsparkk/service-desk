@@ -9,6 +9,7 @@ from backend.app.models.enums import UserRole
 
 if TYPE_CHECKING:
     from backend.app.models.tickets import TicketsORM
+    from backend.app.models.tickets_history import TicketsHistoryORM
 
 
 class UsersORM(Base):
@@ -21,3 +22,5 @@ class UsersORM(Base):
     
     assigned_tickets: Mapped[list["TicketsORM"]] = relationship(back_populates="performer", foreign_keys="TicketsORM.performer_uuid")
     created_tickets: Mapped[list["TicketsORM"]] = relationship(back_populates="author", foreign_keys="TicketsORM.author_uuid")
+
+    ticket_history: Mapped[list["TicketsHistoryORM"]] = relationship(back_populates="changed_by")

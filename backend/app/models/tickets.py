@@ -1,13 +1,17 @@
 import uuid
 from datetime import UTC, datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import UUID, DateTime, Enum, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.app.models.base import Base
-from backend.app.models.categories import CategoriesORM
 from backend.app.models.enums import TicketPriority, TicketStatus
-from backend.app.models.users import UsersORM
+
+if TYPE_CHECKING:
+    from backend.app.models.categories import CategoriesORM
+    from backend.app.models.tickets_history import TicketsHistoryORM
+    from backend.app.models.users import UsersORM
 
 
 class TicketsORM(Base):
@@ -29,3 +33,5 @@ class TicketsORM(Base):
 
     category: Mapped["CategoriesORM"] = relationship(back_populates="applications")
     category_uuid: Mapped[uuid.UUID] = mapped_column(ForeignKey("categories.category_uuid"), nullable=False)
+
+    history: Mapped[list["TicketsHistoryORM"]] = relationship(back_populates="ticket")
