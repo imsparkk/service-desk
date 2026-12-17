@@ -4,12 +4,15 @@ import uvicorn
 from fastapi import FastAPI
 
 from backend.app.api.router import api_router
+from backend.app.core.logger import logger
 from backend.app.database.engine import engine
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    logger.info("Starting Service Desk API")
     yield
+    logger.info("Shutting down Service Desk API")
     await engine.dispose()
 
 

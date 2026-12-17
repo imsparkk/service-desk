@@ -1,8 +1,8 @@
 from collections.abc import AsyncGenerator
+from typing import Annotated
 
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.sql.annotation import Annotated
 
 from backend.app.database.engine import async_session_factory
 
@@ -12,4 +12,7 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
         yield session
 
 
-DBSession = Annotated[AsyncSession, Depends(get_db)]
+db_session_dep = Annotated[
+    AsyncSession,
+    Depends(get_db),
+]
