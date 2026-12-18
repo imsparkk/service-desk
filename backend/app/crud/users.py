@@ -1,5 +1,5 @@
 import uuid
-from typing import Sequence
+from collections.abc import Sequence
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -8,14 +8,14 @@ from backend.app.models.enums import UserRole
 from backend.app.models.users import UsersORM
 
 
-async def create_user(db: AsyncSession, user: UsersORM,):
+async def create_user(db: AsyncSession, user: UsersORM,) -> UsersORM:
     db.add(user)
     await db.commit()
     await db.refresh(user)
 
     return user
 
-async def get_user_by_id(db: AsyncSession, user_uuid: uuid.UUID):
+async def get_user_by_id(db: AsyncSession, user_uuid: uuid.UUID) -> UsersORM | None:
     query = select(UsersORM).where(UsersORM.user_uuid == user_uuid)
     result = await db.execute(query)
 
