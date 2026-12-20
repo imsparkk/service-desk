@@ -5,18 +5,18 @@ from pwdlib import PasswordHash
 
 from backend.app.core.config import settings
 
-password_hash = PasswordHash.recommended()
+hasher = PasswordHash.recommended()
 
-ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 15
+ALGORITHM = settings.ALGORITHM
+ACCESS_TOKEN_EXPIRE_MINUTES = settings.ACCESS_TOKEN_EXPIRE_MINUTES
 
 
 def hash_password(password: str) -> str:
-    return password_hash.hash(password)
+    return hasher.hash(password)
 
 
 def verify_password(password: str, hashed_password: str) -> bool:
-    return password_hash.verify(password, hashed_password)
+    return hasher.verify(password, hashed_password)
 
 
 def create_access_token(user_uuid: str) -> str:

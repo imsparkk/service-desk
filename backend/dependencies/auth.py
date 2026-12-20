@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from typing import Annotated
 from uuid import UUID
 
@@ -8,6 +9,7 @@ from fastapi.security import OAuth2PasswordBearer
 from backend.app.core.security import decode_access_token
 from backend.app.crud.users import get_user_by_id
 from backend.app.database.dependencies import db_session_dep
+from backend.app.models.enums import UserRole
 from backend.app.models.users import UsersORM
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
@@ -27,13 +29,39 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], db: db
 
     user = await get_user_by_id(db=db, user_uuid=user_uuid)
 
-    if not user:
+    if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="User not found",
+            headers={"WWW-Authenticate": "Bearer"},
         )
 
     return user
 
+def require_role(*roles: UserRole) -> Callable:
+    async def role_checker(current_user: CurrentUserDep) -> UsersORM:
+        if current_user.role not in roles:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Insufficient permissions",
+            )
 
-CurrentUserDep = Annotated[UsersORM, Depends(get_current_user)]
+        return current_user
+
+    return role_checker
+
+
+CurrentUserDep = Annotated[
+    UsersORM,
+    Depends(get_current_user),
+]
+
+PerformerUserDep = Annotated[
+    UsersORM,
+    Depends(require_role(UserRole.PERFORMER)),
+]
+
+AdminUserDep = Annotated[
+    UsersORM,
+    Depends(require_role(UserRole.ADMIN)),
+]
