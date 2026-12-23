@@ -11,6 +11,7 @@ from backend.app.models.enums import TicketPriority, TicketStatus
 
 if TYPE_CHECKING:
     from backend.app.models.categories import CategoriesORM
+    from backend.app.models.ticket_responses import TicketResponsesORM
     from backend.app.models.tickets_history import TicketsHistoryORM
     from backend.app.models.users import UsersORM
 
@@ -39,3 +40,5 @@ class TicketsORM(Base):
     history: Mapped[list["TicketsHistoryORM"]] = relationship(back_populates="ticket")
     
     attachments: Mapped[list["AttachmentsORM"]] = relationship(back_populates="ticket")
+
+    response: Mapped["TicketResponsesORM | None"] = relationship(back_populates="ticket", uselist=False, cascade="all, delete-orphan")

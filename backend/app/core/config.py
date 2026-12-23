@@ -8,6 +8,7 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str = ""
     SECRET_KEY: str = ""
+    UPLOAD_DIR: str = "uploads"
 
     LVL_FOR_LOGGER: str = "DEBUG"
 

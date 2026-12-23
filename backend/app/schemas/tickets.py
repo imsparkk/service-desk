@@ -11,6 +11,7 @@ class TicketCreate(BaseModel):
     description: str = Field(min_length=10, max_length=1200)
     category_uuid: uuid.UUID
 
+
 class TicketResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -21,6 +22,7 @@ class TicketResponse(BaseModel):
     priority: TicketPriority
     created_at: datetime | None
     updated_at: datetime | None
+    closed_at: datetime | None
     performer_uuid: uuid.UUID | None
     author_uuid: uuid.UUID
     category_uuid: uuid.UUID
@@ -29,3 +31,15 @@ class TicketResponse(BaseModel):
 class TicketUpdate(BaseModel):
     topic: str | None = Field(default=None, min_length=3, max_length=100)
     description: str | None = Field(default=None, min_length=10, max_length=1200)
+
+
+class TicketAssign(BaseModel):
+    performer_uuid: uuid.UUID
+
+
+class TicketStatusUpdate(BaseModel):
+    status: TicketStatus
+
+
+class TicketPriorityUpdate(BaseModel):
+    priority: TicketPriority

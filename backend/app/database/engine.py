@@ -4,7 +4,7 @@ from backend.app.core.config import settings
 
 engine = create_async_engine(
     url=settings.DATABASE_URL,
-    echo=True,
+    echo=False,
     pool_pre_ping=True,
 )
 

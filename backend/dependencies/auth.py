@@ -12,7 +12,7 @@ from backend.app.database.dependencies import db_session_dep
 from backend.app.models.enums import UserRole
 from backend.app.models.users import UsersORM
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login")
 
 
 async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], db: db_session_dep) -> UsersORM:
@@ -38,6 +38,12 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], db: db
 
     return user
 
+CurrentUserDep = Annotated[
+    UsersORM,
+    Depends(get_current_user),
+]
+
+
 def require_role(*roles: UserRole) -> Callable:
     async def role_checker(current_user: CurrentUserDep) -> UsersORM:
         if current_user.role not in roles:
@@ -45,16 +51,10 @@ def require_role(*roles: UserRole) -> Callable:
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Insufficient permissions",
             )
-
         return current_user
 
     return role_checker
 
-
-CurrentUserDep = Annotated[
-    UsersORM,
-    Depends(get_current_user),
-]
 
 PerformerUserDep = Annotated[
     UsersORM,
